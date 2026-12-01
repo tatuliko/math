@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ზომების ექსპედიცია — IV კლასი</title>
+<style>
+:root{
+ --ink:#203047;--muted:#64748b;--paper:#f7f8fc;--white:#fff;
+ --blue:#3569d4;--blue2:#eaf1ff;--teal:#159b91;--teal2:#e4f7f4;
+ --orange:#f19a38;--orange2:#fff3e2;--purple:#8062c9;--purple2:#f1edff;
+ --green:#23845b;--red:#c64e4e;--line:#e5eaf2;--shadow:0 12px 32px rgba(36,55,90,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans Georgian",sans-serif}
+button{font:inherit;cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.brand-mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#3569d4,#6c8fe7);display:grid;place-items:center;color:white;font-size:25px}
+.top-right{display:flex;gap:10px;align-items:center}
+.pill{background:white;border:1px solid var(--line);padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.score{color:var(--blue)}
+.hero{background:linear-gradient(115deg,#244b9b,#4778d9 58%,#79a3ed);color:white;border-radius:26px;padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;box-shadow:var(--shadow);overflow:hidden}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:700}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0}
+.hero p{font-size:17px;line-height:1.7;max-width:570px;color:#eef4ff}
+.primary,.secondary,.ghost{border:0;border-radius:13px;padding:13px 19px;font-weight:800;transition:.2s}
+.primary{background:#fff;color:#2856ae}
+.primary:hover,.secondary:hover,.ghost:hover{transform:translateY(-2px)}
+.hero-art{min-height:220px;position:relative;display:grid;place-items:center}
+.hero-art .circle{width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:92px;border:1px solid rgba(255,255,255,.25)}
+.float{position:absolute;background:#fff;color:var(--ink);padding:10px 14px;border-radius:13px;font-weight:800;box-shadow:0 8px 20px #173a7a44}
+.f1{top:10px;left:0}.f2{bottom:12px;right:0}.f3{top:28px;right:0}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:22px;margin-top:22px}
+.sidebar,.panel{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.sidebar{padding:16px;height:max-content;position:sticky;top:14px}
+.side-title{font-size:12px;color:var(--muted);font-weight:800;padding:8px 10px;text-transform:uppercase;letter-spacing:.06em}
+.nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;padding:12px 10px;border-radius:12px;color:var(--ink);font-weight:700;margin:3px 0}
+.nav .num{width:29px;height:29px;border-radius:9px;background:#f0f3f9;display:grid;place-items:center;color:#53647c;font-size:13px}
+.nav.active{background:var(--blue2);color:var(--blue)}
+.nav.active .num{background:var(--blue);color:white}
+.nav.done .num{background:var(--teal2);color:var(--teal)}
+.progress-wrap{margin:18px 10px 8px}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.progress{height:8px;background:#edf0f6;border-radius:9px;overflow:hidden}
+.progress>span{display:block;height:100%;width:0;background:var(--teal);transition:.3s}
+.panel{padding:28px;min-height:540px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}
+.kicker{color:var(--blue);font-weight:800;font-size:13px}
+h2{font-size:28px;margin:7px 0 8px}
+.lead{color:var(--muted);line-height:1.65;margin:0}
+.tag{padding:7px 11px;border-radius:99px;background:var(--orange2);color:#9b5a10;font-size:12px;font-weight:800;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.unit-card{border:1px solid var(--line);border-radius:17px;padding:17px;background:#fff}
+.unit-icon{height:88px;border-radius:13px;display:grid;place-items:center;font-size:48px;margin-bottom:12px;position:relative;overflow:hidden}
+.unit-card h3{margin:5px 0;font-size:18px}
+.unit-card p{font-size:13px;color:var(--muted);line-height:1.5;margin:6px 0}
+.unit-card strong{color:var(--blue)}
+.photo-card{position:relative;border-radius:18px;overflow:hidden;min-height:210px;background:#dbeafe;margin:18px 0}
+.photo-card img{width:100%;height:230px;object-fit:cover;display:block}
+.photo-caption{position:absolute;left:0;right:0;bottom:0;padding:35px 18px 16px;background:linear-gradient(transparent,rgba(10,25,48,.85));color:white}
+.photo-caption strong{font-size:19px;display:block;margin-bottom:4px}
+.photo-caption span{font-size:13px;opacity:.95}
+.note{padding:15px 17px;border-radius:14px;background:var(--blue2);line-height:1.6;margin:16px 0}
+.note.teal{background:var(--teal2)}.note.orange{background:var(--orange2)}
+.conversion{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.conv{background:#f6f8fc;border-radius:14px;padding:14px;text-align:center}
+.conv b{display:block;font-size:23px;color:var(--blue);margin-bottom:5px}
+.conv small{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.secondary{background:var(--blue);color:white}
+.ghost{background:#f0f3f9;color:var(--ink)}
+.question{border:1px solid var(--line);padding:20px;border-radius:17px;margin:16px 0}
+.question h3{font-size:19px;line-height:1.5;margin:0 0 15px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.option{border:1.5px solid var(--line);background:white;border-radius:13px;padding:14px;text-align:center;font-weight:800;color:var(--ink)}
+.option:hover{border-color:var(--blue);background:var(--blue2)}
+.option.selected{border-color:var(--blue);background:var(--blue2);color:var(--blue)}
+.option.correct{border-color:var(--green);background:#e9f7ef;color:var(--green)}
+.option.wrong{border-color:var(--red);background:#fff0f0;color:var(--red)}
+.feedback{margin-top:13px;padding:12px 14px;border-radius:12px;line-height:1.5;display:none}
+.feedback.show{display:block}.feedback.good{background:#e9f7ef;color:#176441}.feedback.bad{background:#fff0f0;color:#963d3d}
+.ruler-box{background:#f8fafc;border:1px solid var(--line);padding:20px;border-radius:17px;margin:18px 0}
+.ruler{height:78px;display:flex;align-items:flex-end;gap:0;border-bottom:4px solid #d49b35;background:#fff7df;overflow:hidden;border-radius:9px 9px 0 0}
+.tick{height:22px;border-left:1px solid #9a6b1f;flex:1;position:relative}
+.tick:nth-child(5n){height:36px;border-color:#714b13}
+.tick:nth-child(10n){height:53px;border-color:#714b13}
+.ruler-labels{display:flex;justify-content:space-between;font-size:12px;color:#7d5b25;margin-top:7px}
+.ruler-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--blue)}
+.big-result{font-size:27px;font-weight:900;color:var(--blue)}
+.mission-list{display:grid;gap:12px;margin-top:20px}
+.mission{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:15px;padding:15px}
+.mission-icon{width:48px;height:48px;border-radius:13px;background:var(--purple2);display:grid;place-items:center;font-size:25px}
+.mission small{display:block;color:var(--muted);margin-top:4px}
+.finish{text-align:center;padding:35px 10px}
+.finish .trophy{font-size:76px}
+.finish h2{font-size:34px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{min-height:150px}.hero-art .circle{width:150px;height:150px;font-size:65px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.side-title,.progress-wrap{display:none}.nav{white-space:nowrap}.nav .num{display:none}.cards{grid-template-columns:repeat(2,1fr)}.conversion{grid-template-columns:repeat(2,1fr)}.panel{padding:20px}}
+@media(max-width:500px){.app{padding:12px}.cards,.options{grid-template-columns:1fr}.top-right .pill:first-child{display:none}.hero{padding:23px}.panel-head{display:block}.tag{display:inline-block;margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="brand-mark">📏</div><span>ზომების ექსპედიცია</span></div>
+ <div class="top-right"><div class="pill">IV კლასი · მათემატიკა</div><div class="pill score">⭐ ქულა: <span id="score">0</span></div></div>
+</header>
+
+<section class="hero" id="hero">
+ <div>
+  <div class="eyebrow">სასწავლო თამაში · ახალი თავგადასავალი</div>
+  <h1>მზად ხარ ზომების ექსპედიციისთვის?</h1>
+  <p>აღმოაჩინე სიგრძის ერთეულები, ისწავლე მათი გარდაქმნა და შეასრულე ექსპედიციის მისიები. ყოველი სწორი პასუხი ერთი ნაბიჯით მიგაახლოებს მიზანთან!</p>
+  <button class="primary" onclick="startExpedition()">დავიწყოთ ექსპედიცია →</button>
+ </div>
+ <div class="hero-art">
+  <div class="circle">🧭📏</div>
+  <div class="float f1">1 სმ = 10 მმ</div><div class="float f2">1 კმ = 1000 მ</div><div class="float f3">გაზომე და აღმოაჩინე!</div>
+ </div>
+</section>
+
+<div class="layout hidden" id="workspace">
+ <aside class="sidebar">
+  <div class="side-title">ექსპედიციის ეტაპები</div>
+  <button class="nav active" data-page="learn" onclick="showPage('learn')"><span class="num">1</span> აღმოაჩინე</button>
+  <button class="nav" data-page="ruler" onclick="showPage('ruler')"><span class="num">2</span> სახაზავის ლაბორატორია</button>
+  <button class="nav" data-page="choose" onclick="showPage('choose')"><span class="num">3</span> შეარჩიე ერთეული</button>
+  <button class="nav" data-page="convert" onclick="showPage('convert')"><span class="num">4</span> გარდაქმნის მისია</button>
+  <button class="nav" data-page="error" onclick="showPage('error')"><span class="num">5</span> იპოვე შეცდომა</button>
+  <button class="nav" data-page="final" onclick="showPage('final')"><span class="num">6</span> საბოლოო მისია</button>
+  <div class="progress-wrap"><div class="progress-label"><span>პროგრესი</span><b id="progressText">0/6</b></div><div class="progress"><span id="progressBar"></span></div></div>
+ </aside>
+ <main class="panel" id="content"></main>
+</div>
+<footer>ზომების ექსპედიცია · მათემატიკა · IV კლასი</footer>
+</div>
+
+<script>
+let score=0, completed=new Set(), currentPage='learn', answered={};
+const pages=['learn','ruler','choose','convert','error','final'];
+const photos={
+ pencil:'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85',
+ ruler:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85',
+ road:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
+ classroom:'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85'
+};
+function startExpedition(){document.getElementById('hero').classList.add('hidden');document.getElementById('workspace').classList.remove('hidden');showPage('learn')}
+function award(key,points=1){if(!completed.has(key)){completed.add(key);score+=points;document.getElementById('score').textContent=score;updateProgress()}}
+function updateProgress(){document.getElementById('progressText').textContent=completed.size+'/6';document.getElementById('progressBar').style.width=(completed.size/6*100)+'%';document.querySelectorAll('.nav').forEach(n=>{if(completed.has(n.dataset.page))n.classList.add('done')})}
+function showPage(page){
+ currentPage=page;document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+ const c=document.getElementById('content');
+ if(page==='learn') c.innerHTML=learnHTML();
+ if(page==='ruler') c.innerHTML=rulerHTML();
+ if(page==='choose') c.innerHTML=quizHTML('choose');
+ if(page==='convert') c.innerHTML=quizHTML('convert');
+ if(page==='error') c.innerHTML=quizHTML('error');
+ if(page==='final') c.innerHTML=finalHTML();
+}
+function learnHTML(){return `
+ <div class="panel-head"><div><div class="kicker">ეტაპი 1 · აღმოაჩინე</div><h2>სიგრძის ერთეულები</h2><p class="lead">ყველა საგანი ერთნაირი ზომის არ არის. ამიტომ სხვადასხვა სიგრძის გასაზომად სხვადასხვა ერთეულს ვიყენებთ.</p></div><span class="tag">ახალი ცოდნა</span></div>
+ <div class="photo-card"><img src="${photos.pencil}" alt="სასწავლო ნივთები"><div class="photo-caption"><strong>პატარა ნივთი — პატარა საზომი</strong><span>ფანქრის სიგრძის გასაზომად სანტიმეტრი გამოგვადგება.</span></div></div>
+ <div class="cards">
+  <div class="unit-card"><div class="unit-icon" style="background:#fff3e2">🪡</div><h3>მილიმეტრი (მმ)</h3><p>ძალიან მცირე სიგრძის გასაზომად.</p><strong>1 სმ = 10 მმ</strong></div>
+  <div class="unit-card"><div class="unit-icon" style="background:#eaf1ff">✏️</div><h3>სანტიმეტრი (სმ)</h3><p>მაგალითად, ფანქრის ან წიგნის სიგრძე.</p><strong>1 დმ = 10 სმ</strong></div>
+  <div class="unit-card"><div class="unit-icon" style="background:#e4f7f4">📐</div><h3>დეციმეტრი (დმ)</h3><p>10 სანტიმეტრის ტოლია.</p><strong>1 დმ = 100 მმ</strong></div>
+  <div class="unit-card"><div class="unit-icon" style="background:#f1edff">🚪</div><h3>მეტრი (მ)</h3><p>ოთახის ან კარის სიმაღლის გასაზომად.</p><strong>1 მ = 100 სმ</strong></div>
+  <div class="unit-card"><div class="unit-icon" style="background:#fff3e2">🛣️</div><h3>კილომეტრი (კმ)</h3><p>დიდი მანძილების გასაზომად.</p><strong>1 კმ = 1000 მ</strong></div>
+ </div>
+ <div class="note"><b>დაიმახსოვრე:</b> 1 მ = 10 დმ = 100 სმ = 1000 მმ. ხოლო 1 კმ = 1000 მ.</div>
+ <div class="conversion"><div class="conv"><b>10</b><small>მმ = 1 სმ</small></div><div class="conv"><b>10</b><small>სმ = 1 დმ</small></div><div class="conv"><b>100</b><small>სმ = 1 მ</small></div><div class="conv"><b>1000</b><small>მ = 1 კმ</small></div></div>
+ <div class="photo-card"><img src="${photos.road}" alt="გრძელი გზა"><div class="photo-caption"><strong>დიდი მანძილი — კილომეტრი</strong><span>ქალაქებს შორის მანძილს ხშირად კილომეტრებში გამოვსახავთ.</span></div></div>
+ <div class="actions"><button class="secondary" onclick="award('learn');showPage('ruler')">გავაგრძელოთ →</button></div>`}
+function rulerHTML(){return `
+ <div class="panel-head"><div><div class="kicker">ეტაპი 2 · სახაზავის ლაბორატორია</div><h2>დააკვირდი სახაზავს</h2><p class="lead">სახაზავზე თითოეული პატარა დანაყოფი მილიმეტრს აღნიშნავს. ათი მილიმეტრი კი ერთი სანტიმეტრია.</p></div><span class="tag">გამოიკვლიე</span></div>
+ <div class="photo-card"><img src="${photos.ruler}" alt="სასწავლო სამუშაო მაგიდა"><div class="photo-caption"><strong>გაზომე ყურადღებით</strong><span>სანტიმეტრი და მილიმეტრი ერთმანეთთან დაკავშირებულია.</span></div></div>
+ <div class="ruler-box"><div class="ruler" id="rulerTicks"></div><div class="ruler-labels"><span>0 სმ</span><span>1 სმ</span><span>2 სმ</span><span>3 სმ</span><span>4 სმ</span><span>5 სმ</span></div>
+ <div class="ruler-controls"><label for="rulerRange"><b>აირჩიე სიგრძე:</b></label><input id="rulerRange" type="range" min="1" max="50" value="24" oninput="updateRuler(this.value)"><div class="big-result" id="rulerResult">2 სმ 4 მმ</div></div></div>
+ <div class="note teal">თუ სახაზავზე 2 სანტიმეტრი და კიდევ 4 მილიმეტრია მონიშნული, ეს არის 24 მილიმეტრი.</div>
+ <div class="question"><h3>რამდენი მილიმეტრია 3 სანტიმეტრი?</h3><div class="options"><button class="option" onclick="rulerAnswer(this,20)">30 მმ</button><button class="option" onclick="rulerAnswer(this,20)">3 მმ</button><button class="option" onclick="rulerAnswer(this,20)">300 მმ</button></div><div class="feedback" id="rulerFeedback"></div></div>
+ <div class="actions"><button class="secondary" onclick="award('ruler');showPage('choose')">შემდეგი ეტაპი →</button></div>`}
+function updateRuler(v){let n=+v,cm=Math.floor(n/10),mm=n%10;document.getElementById('rulerResult').textContent=cm?`${cm} სმ ${mm} მმ`:`${mm} მმ`}
+function rulerAnswer(btn,pts){let all=btn.parentElement.querySelectorAll('button');all.forEach(b=>b.disabled=true);let fb=document.getElementById('rulerFeedback');if(btn.textContent==='30 მმ'){btn.classList.add('correct');fb.className='feedback show good';fb.textContent='სწორია! 1 სმ = 10 მმ, ამიტომ 3 სმ = 30 მმ.';award('rulerQ',2)}else{btn.classList.add('wrong');fb.className='feedback show bad';fb.textContent='კიდევ სცადე შემდეგ დავალებაში. გახსოვდეს: 1 სმ = 10 მმ.'}}
+const data={
+ choose:[
+ {q:'ფანქრის სიგრძის გასაზომად რომელი ერთეულია ყველაზე მოსახერხებელი?',o:['კილომეტრი','სანტიმეტრი','მეტრი'],a:1,why:'ფანქარი პატარა საგანია, ამიტომ მის გასაზომად სანტიმეტრი გამოგვადგება.'},
+ {q:'სკოლის დერეფნის სიგრძე რომელი ერთეულით გავზომოთ?',o:['მეტრით','მილიმეტრით','კილომეტრით'],a:0,why:'დერეფნის სიგრძისთვის მეტრი მოსახერხებელი ერთეულია.'},
+ {q:'ორ ქალაქს შორის მანძილი რით გამოისახება?',o:['სანტიმეტრით','დეციმეტრით','კილომეტრით'],a:2,why:'დიდი მანძილების გასაზომად კილომეტრს ვიყენებთ.'}],
+ convert:[
+ {q:'3 მ = ? სმ',o:['30 სმ','300 სმ','3000 სმ'],a:1,why:'1 მ = 100 სმ, ამიტომ 3 მ = 300 სმ.'},
+ {q:'7 სმ = ? მმ',o:['70 მმ','7 მმ','700 მმ'],a:0,why:'1 სმ = 10 მმ, ამიტომ 7 სმ = 70 მმ.'},
+ {q:'4 კმ = ? მ',o:['400 მ','40 მ','4000 მ'],a:2,why:'1 კმ = 1000 მ, ამიტომ 4 კმ = 4000 მ.'},
+ {q:'250 სმ = ? დმ',o:['25 დმ','2500 დმ','2 დმ'],a:0,why:'1 დმ = 10 სმ, ამიტომ 250 სმ = 25 დმ.'},
+ {q:'2 მ 35 სმ = ? სმ',o:['235 სმ','205 სმ','253 სმ'],a:0,why:'2 მ = 200 სმ; 200 + 35 = 235 სმ.'},
+ {q:'5 კმ 80 მ = ? მ',o:['580 მ','5080 მ','50080 მ'],a:1,why:'5 კმ = 5000 მ; 5000 + 80 = 5080 მ.'}],
+ error:[
+ {q:'ნინომ დაწერა: 1 მ = 10 სმ. სწორია?',o:['დიახ, სწორია','არა, 1 მ = 100 სმ','არა, 1 მ = 1000 სმ'],a:1,why:'ნინოს შეცდომა ისაა, რომ 1 მეტრი 100 სანტიმეტრია და არა 10.'},
+ {q:'გიორგიმ დაწერა: 1 კმ = 1000 მ. სწორია?',o:['დიახ, სწორია','არა, 100 მ','არა, 10 000 მ'],a:0,why:'სწორია! 1 კილომეტრი ზუსტად 1000 მეტრია.'},
+ {q:'მარიამმა დაწერა: 6 სმ = 6 მმ. სწორია?',o:['დიახ','არა, 6 სმ = 60 მმ','არა, 6 სმ = 600 მმ'],a:1,why:'1 სმ = 10 მმ, ამიტომ 6 სმ = 60 მმ.'}]
+};
+function quizHTML(type){let title={choose:'შეარჩიე სწორი ერთეული',convert:'გარდაქმნის მისია',error:'იპოვე შეცდომა'}[type],sub={choose:'იფიქრე, რა ზომის საგანს ან მანძილს ვზომავთ.',convert:'გამოიყენე ერთეულებს შორის კავშირი და იპოვე სწორი პასუხი.',error:'ყურადღებით წაიკითხე თითოეული ჩანაწერი.'}[type];let arr=data[type];return `<div class="panel-head"><div><div class="kicker">ეტაპი ${type==='choose'?3:type==='convert'?4:5} · ექსპედიციის დავალება</div><h2>${title}</h2><p class="lead">${sub}</p></div><span class="tag">${arr.length} კითხვა</span></div><div id="${type}Questions">${arr.map((q,i)=>`<div class="question" id="${type}q${i}"><h3>${i+1}. ${q.q}</h3><div class="options">${q.o.map((o,j)=>`<button class="option" onclick="answer('${type}',${i},${j},this)">${o}</button>`).join('')}</div><div class="feedback" id="${type}fb${i}"></div></div>`).join('')}</div><div class="actions"><button class="secondary" onclick="finishQuiz('${type}')">ეტაპის დასრულება →</button></div>`}
+function answer(type,i,j,btn){let key=type+'-'+i;if(answered[key])return;answered[key]=true;let q=data[type][i],box=btn.parentElement;box.querySelectorAll('button').forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('correct')});let fb=document.getElementById(type+'fb'+i);if(j===q.a){fb.className='feedback show good';fb.textContent='სწორია! '+q.why;award(key,2)}else{btn.classList.add('wrong');fb.className='feedback show bad';fb.textContent='ეს პასუხი არასწორია. '+q.why}}
+function finishQuiz(type){let all=data[type].every((q,i)=>answered[type+'-'+i]);if(!all){alert('ჯერ ყველა კითხვას უპასუხე!');return}award(type,2);if(type==='choose')showPage('convert');else if(type==='convert')showPage('error');else showPage('final')}
+function finalHTML(){return `<div class="finish"><div class="kicker">ეტაპი 6 · ბოლო გამოწვევა</div><div class="trophy">🏆</div><h2>ექსპედიციის ბოლო მისია!</h2><p class="lead">ახლა გამოიყენე ყველაფერი, რაც ისწავლე. ამოცანა ყურადღებით წაიკითხე და აირჩიე სწორი პასუხი.</p><div class="question" style="text-align:left"><h3>ბილიკი 2 კილომეტრი და 300 მეტრია. რამდენი მეტრია მთელი ბილიკის სიგრძე?</h3><div class="options"><button class="option" onclick="finalAnswer(this,false)">230 მ</button><button class="option" onclick="finalAnswer(this,true)">2300 მ</button><button class="option" onclick="finalAnswer(this,false)">20 300 მ</button></div><div class="feedback" id="finalFeedback"></div></div><div class="actions" style="justify-content:center"><button class="ghost" onclick="showPage('learn')">მასალის გამეორება</button></div><div id="finishMessage"></div></div>`}
+function finalAnswer(btn,correct){let box=btn.parentElement;box.querySelectorAll('button').forEach(b=>b.disabled=true);let fb=document.getElementById('finalFeedback');if(correct){btn.classList.add('correct');fb.className='feedback show good';fb.textContent='შესანიშნავია! 2 კმ = 2000 მ; 2000 მ + 300 მ = 2300 მ.';award('final',5);document.getElementById('finishMessage').innerHTML=`<h2 style="color:var(--teal)">გილოცავ, ექსპედიცია დასრულებულია!</h2><p>შენ დააგროვე ${score} ქულა. ახლა უკვე შეგიძლია სიგრძის ერთეულების გამოყენება და გარდაქმნა.</p><button class="secondary" onclick="location.reload()">თავიდან დაწყება</button>`}else{btn.classList.add('wrong');fb.className='feedback show bad';fb.textContent='კიდევ დაფიქრდი: 2 კმ რამდენი მეტრია? შემდეგ დაუმატე 300 მეტრი.'}}
+function makeTicks(){let r=document.getElementById('rulerTicks');if(r)r.innerHTML=Array.from({length:51},(_,i)=>`<div class="tick" title="${i} მმ"></div>`).join('')}
+const oldShow=showPage;
+showPage=function(p){oldShow(p);if(p==='ruler'){makeTicks();updateRuler(document.getElementById('rulerRange').value)}}
+</script>
+</body>
+</html>
